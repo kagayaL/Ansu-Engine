@@ -1,6 +1,7 @@
 namespace Core.Physics.Systems;
 
 using System.Collections.Generic;
+
 using Core.ECS;
 using Core.Events;
 using Core.Math;
@@ -39,15 +40,16 @@ public class CollisionSystem : ISystem
 
                 if (bounds1.Intersects(bounds2))
                 {
-                    ResolveCollision(e1, bounds1, collider1, e2, bounds2, collider2);
+                    ResolveCollision(e1, bounds1, collider1, transform1, e2, bounds2, collider2,transform2);
                 }
             }
         }
     }
 
     private void ResolveCollision(
-        Entity e1, Rect bounds1, Collider collider1,
-        Entity e2, Rect bounds2, Collider collider2)
+        World world,
+        Entity e1, Rect bounds1, Collider collider1, Transform transform1,
+        Entity e2, Rect bounds2, Collider collider2, Transform transform2)
     {
         Rect overlap = bounds1.Overlap(bounds2);
 
@@ -91,6 +93,19 @@ public class CollisionSystem : ISystem
         {
             return;
         }
+
+        Velocity ?velocity1 = world.GetComponent<Velocity>(e1);
+        Velocity ?velocity2 = world.GetComponent<Velocity>(e2);
+
+        if(velocity1!=null || velocity2 != null)
+        {
+            Vector2 shift1 = Vector2.Zero;
+            Vector2 shift2 = Vector2.Zero;
+
+        }
+
+
+
 
         _eventBus.Publish(new CollisionEvent(e1, side1, e2));
         _eventBus.Publish(new CollisionEvent(e2, side2, e1));
