@@ -12,6 +12,10 @@ public class ComponentDrawer
     {
         Type type = component.GetType();
 
+        //проверка - скрытый ли это атрибут
+        var hiddenAtr = type.GetCustomAttribute<HiddenAttribute>();
+        if (hiddenAtr != null) return;
+
         var name = type.Name;
         //тут нужно вывести имя компонента!!!!
 
