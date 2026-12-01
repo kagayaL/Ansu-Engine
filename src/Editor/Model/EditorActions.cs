@@ -4,6 +4,7 @@ using Core.Math;
 using Core.GameData;
 using Core.Physics.Components;
 using Runtime;
+using System.Linq;
 
 // логика редактора - что можно делать со сценой
 // панели вызывают эти методы, не трогая World
@@ -117,7 +118,10 @@ public sealed class EditorActions
         _status.Success($"World pos: {worldPos.X:F1}, {worldPos.Y:F1}");
 
         var wrld = _document.Scene.World;
-        var sprites = wrld.GetPool<Sprite>();
+
+        var sprites = wrld.GetPool<Sprite>()
+            .OrderByDescending(k => k.Value.Layer) // сортировка от большего к меньшему слою
+            .ThenByDescending(k => k.Key); // если слои совпадают
 
         foreach (var k in sprites)
         {
