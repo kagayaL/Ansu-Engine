@@ -224,17 +224,17 @@ public sealed class EditorActions
         //если родитель корневой, то точно ложь
         if (world.HasComponent<RootEntity>(parent)) return false;
 
-        var ansector = world.GetComponent<Parent>(parent).GetParent();
+        var ancestor = world.GetComponent<Parent>(parent).GetParent();
 
         //идем по предкам родитяля, пока не дойдем до корня
-        while (!world.HasComponent<RootEntity>(ansector))
+        while (!world.HasComponent<RootEntity>(ancestor))
         {
-            if (ansector == child) return true;
+            if (ancestor == child) return true;
             //переход к некст предку
-            ansector = world.GetComponent<Parent>(ansector).GetParent();
+            ancestor = world.GetComponent<Parent>(ancestor).GetParent();
         }
         //проверка корня
-        if (ansector == child) return true;
+        if (ancestor == child) return true;
         return false;
     }
 }
