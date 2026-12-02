@@ -46,7 +46,7 @@ public sealed class Renderer : IDisposable
 
         _batch.Begin(
             //отрисовывает слои начиная с задних
-            sortMode: SpriteSortMode.Deferred,
+            sortMode: SpriteSortMode.FrontToBack,
             //смешивание цветов, так чтобы прозрачные пиксели были видны
             blendState: BlendState.AlphaBlend,
             samplerState: SamplerState.PointClamp,
@@ -102,6 +102,12 @@ public sealed class Renderer : IDisposable
         Vector2 originInPixels = new Vector2(actualOrigin.X * spriteWidth, actualOrigin.Y * spriteHeight);
         _batch.Draw(texture: tex, position: pos, sourceRectangle: src, color: tint ?? Color.White,
         rotation: rotation, origin: originInPixels, scale: actualScale, effects: effects, layerDepth: layerDepth);
+    }
+
+    public void DrawString(SpriteFont font, string text, Vector2 position, Color color)
+    {
+        if (!_began) throw new InvalidOperationException("DrawString вне Begin/End.");
+        _batch.DrawString(font, text, position, color);
     }
 
     //освобождение гпу
