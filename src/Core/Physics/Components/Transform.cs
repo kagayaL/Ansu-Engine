@@ -5,10 +5,10 @@ namespace Core.Physics.Components;
 
 public struct Transform : IComponent
 {
-    public Vector2 Position;
-    public float Rotation; // Угол в радианах
-    public Vector2 Scale;
-    public Vector2 Origin;
+    public Vector2 Position { get; set; }
+    public float Rotation { get; set; } // Угол в радианах
+    public Vector2 Scale { get; set; }
+    public Vector2 Origin { get; set; }
 
     public Transform()
     {
