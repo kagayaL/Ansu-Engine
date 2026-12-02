@@ -1,4 +1,5 @@
-﻿using Core.ECS;
+﻿using Core.Attributes;
+using Core.ECS;
 using Core.Math;
 
 namespace Core.Physics.Components;
@@ -6,6 +7,7 @@ namespace Core.Physics.Components;
 public struct Transform : IComponent
 {
     public Vector2 Position { get; set; }
+    [Radian]
     public float Rotation { get; set; } // Угол в радианах
     public Vector2 Scale { get; set; }
     public Vector2 Origin { get; set; }

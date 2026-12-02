@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Core.Attributes;
 
 namespace Core.Scene.Serialization;
 
@@ -12,6 +13,7 @@ public sealed class SceneData
     public string Name { get; set; } = string.Empty;
 
     [JsonPropertyName("source_level_path")]
+    [Path("*.tmx;*.tmj;*.json")]
     public string? SourceLevelPath { get; set; }
 
     [JsonPropertyName("entities")]
