@@ -3,13 +3,8 @@ using Editor.Selection;
 using Core.Math;
 using Core.GameData;
 using Core.Physics.Components;
-<<<<<<< HEAD
 using Runtime;
-using System.Linq;
-=======
-using System.Net.Mail;
 using Core.HierarchyComponents;
->>>>>>> 6ec7855
 
 // логика редактора - что можно делать со сценой
 // панели вызывают эти методы, не трогая World
@@ -222,7 +217,7 @@ public sealed class EditorActions
         return ActionResult.Ok();
     }
 
-<<<<<<< HEAD
+
     public void SelectEntity(EditorContext context, int localX, int localY)
     {   
         var xnaVector = new Microsoft.Xna.Framework.Vector2(localX, localY);
@@ -270,7 +265,7 @@ public sealed class EditorActions
             }
         }
         _selection.Clear();
-=======
+    }
     //проверка что у родителя ребенок не является предком
     private bool IsRelatives(Entity parent, Entity child)
     {
@@ -290,6 +285,5 @@ public sealed class EditorActions
         //проверка корня
         if (ancestor == child) return true;
         return false;
->>>>>>> 6ec7855
     }
 }
