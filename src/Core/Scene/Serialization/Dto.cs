@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Core.Scene.Serialization;
@@ -33,5 +34,5 @@ public sealed class ComponentData
     public string Type { get; set; } = string.Empty;
 
     [JsonPropertyName("data")]
-    public object? Data { get; set; }
+    public JsonElement Data { get; set; }
 }
