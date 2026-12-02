@@ -43,7 +43,7 @@ public sealed class InspectorPanel : IPanel
             if (world.HasComponent<Transform>(selected.Value)) {
                 ref var transform = ref world.GetComponent<Transform>(selected.Value);
 
-                _componentDrawer.DrawComponent(transform);
+                _componentDrawer.DrawComponent(ref transform);
 
             }
             else

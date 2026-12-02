@@ -7,7 +7,7 @@ using System.Reflection;
 namespace Editor;
 public class ComponentDrawer
 {
-    public void DrawComponent(IComponent component)
+    public void DrawComponent<T>(ref T component) where T : IComponent
     {
         Type type = component.GetType();
 
@@ -18,16 +18,19 @@ public class ComponentDrawer
         var name = type.Name;
         //тут нужно вывести имя компонента!!!!
         ImGui.Text(name);
+        object boxed = component;
 
         //проходим по всем публичным и не статичным свойствам компонента
         foreach (var prop in type.GetProperties(BindingFlags.Instance | BindingFlags.Public)) 
         {
 
-            var value = prop.GetValue(component);
+            var value = prop.GetValue(boxed);
             DrawProperty(prop, ref value);
-            prop.SetValue(component, value);
+            prop.SetValue(boxed, value);
 
         }
+
+        component = (T)boxed;
     }
 
     private void DrawProperty(PropertyInfo? prop, ref object? value)
