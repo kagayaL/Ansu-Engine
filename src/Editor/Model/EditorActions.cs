@@ -3,7 +3,7 @@ using Editor.Selection;
 using Core.Math;
 using Core.GameData;
 using Core.Physics.Components;
-using System.Net.Mail;
+using Runtime;
 using Core.HierarchyComponents;
 
 // логика редактора - что можно делать со сценой
@@ -217,6 +217,55 @@ public sealed class EditorActions
         return ActionResult.Ok();
     }
 
+
+    public void SelectEntity(EditorContext context, int localX, int localY)
+    {   
+        var xnaVector = new Microsoft.Xna.Framework.Vector2(localX, localY);
+        var worldPos = context.ViewPort.Camera.ScreenToWorld(xnaVector);
+        _status.Success($"World pos: {worldPos.X:F1}, {worldPos.Y:F1}");
+
+        var wrld = _document.Scene.World;
+
+        var sprites = wrld.GetPool<Sprite>()
+            .OrderByDescending(k => k.Value.Layer) // сортировка от большего к меньшему слою
+            .ThenByDescending(k => k.Key); // если слои совпадают
+
+        foreach (var k in sprites)
+        {
+            var entity = new Entity(k.Key);
+
+            if (!wrld.HasComponent<Transform>(entity))
+            {
+                continue;
+            }
+            var sprite = k.Value;
+            var transform = wrld.GetComponent<Transform>(entity);
+
+            float width, height;
+
+            var rect = Culling.CalculateAABB(context.ResourceManager, sprite, transform);
+
+            if (!rect.HasValue) return;
+            
+            width = rect.Value.Width;
+            height = rect.Value.Height;
+
+
+            var realRect = rect.Value;
+            // Position - левый верхний угол
+            float left = realRect.X;
+            float right = realRect.X + width;
+            float top = realRect.Y;
+            float bottom = realRect.Y + height;
+
+            if (worldPos.X >= left && worldPos.X <= right && worldPos.Y >= top && worldPos.Y <= bottom)
+            {
+                _selection.Select(entity);
+                return;
+            }
+        }
+        _selection.Clear();
+    }
     //проверка что у родителя ребенок не является предком
     private bool IsRelatives(Entity parent, Entity child)
     {
