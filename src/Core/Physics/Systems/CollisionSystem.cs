@@ -56,6 +56,9 @@ public class CollisionSystem : ISystem
         Side side1;
         Side side2;
 
+        Vector2 shift1 = Vector2.Zero;
+        Vector2 shift2 = Vector2.Zero;
+
         if (overlap.Width < overlap.Height)
         {
             if (bounds1.X < bounds2.X)
@@ -68,6 +71,7 @@ public class CollisionSystem : ISystem
                 side1 = Side.Left;
                 side2 = Side.Right;
             }
+
         }
         else
         {
@@ -94,13 +98,14 @@ public class CollisionSystem : ISystem
             return;
         }
 
-        Velocity ?velocity1 = world.GetComponent<Velocity>(e1);
-        Velocity ?velocity2 = world.GetComponent<Velocity>(e2);
+        Velocity? velocity1 = world.GetComponent<Velocity>(e1);
+        Velocity? velocity2 = world.GetComponent<Velocity>(e2);
 
-        if(velocity1!=null || velocity2 != null)
+        if (velocity1 != null || velocity2 != null)
         {
-            Vector2 shift1 = Vector2.Zero;
-            Vector2 shift2 = Vector2.Zero;
+            
+
+
 
         }
 
