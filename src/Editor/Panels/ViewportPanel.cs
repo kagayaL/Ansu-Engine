@@ -1,11 +1,15 @@
 using ImGuiNET;
 using Editor.Model;
 using Microsoft.Xna.Framework;  
+using Editor.Tools;
+using System.Runtime.CompilerServices;
 
 namespace Editor.Panels;
 // центральная панель
 public sealed class ViewportPanel : IPanel
 {
+    private readonly EntityDragDrop _dragController = new();
+
     public void Draw(EditorContext context)
     {
         var io = ImGui.GetIO(); // глобальный объект ImGui с информацией о состоянии
@@ -40,11 +44,8 @@ public sealed class ViewportPanel : IPanel
                 var localMousePos = new Vector2(mousePos.X, mousePos.Y);
 
                 context.ViewPort.MouseWorldPosition = context.ViewPort.Camera.ScreenToWorld(localMousePos);
-                if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
-                {
-                    context.Actions.SelectEntity(context, (int)mousePos.X, (int)mousePos.Y);
-                }
             }
+            _dragController.Update(context);
             ImGui.End();
     }
 }
