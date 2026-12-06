@@ -4,7 +4,7 @@ namespace Core.GameData;
 
 public struct NameComponent : IComponent
 {
-    public string Name;
+    public string Name { get; set; }
 
     public NameComponent(string name)
     {
