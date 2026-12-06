@@ -1,7 +1,11 @@
-using ImGuiNET;
-using Editor.Model;
-using Microsoft.VisualBasic;
+using Core.Attributes;
+using Core.ECS;
 using Core.Physics.Components;
+using Core.Scene.Serialization;
+using Editor.Model;
+using ImGuiNET;
+using Microsoft.VisualBasic;
+using System.Reflection;
 using System.Xml.Serialization;
 
 namespace Editor.Panels;
@@ -54,4 +58,29 @@ public sealed class InspectorPanel : IPanel
         
         ImGui.End();
     }
+
+    /*//возвращает список всех доступных для добавления компонентов для сущности.
+    //Возвращает список ComponentInfo из name и type.
+    private IEnumerable<ComponentInfo> GetAviable(EditorContext context, Entity entity)
+    {
+        var result = new List<ComponentInfo>();
+
+        var components = context.ComponentRegister.GetTypes();
+        var world = context.Document.Scene.World;
+
+        foreach (var component in components)
+        {
+            Type type = component.type;
+            var hiddenAtr = type.GetCustomAttribute<HiddenAttribute>();
+            if (hiddenAtr != null) continue;
+
+            if (!world.HasComponent(entity, type))
+            {
+                result.Add(component);
+            }
+        }
+
+        return result;
+
+    }*/
 }

@@ -7,6 +7,7 @@ using Editor.Panels;
 using Render.Graphics;
 using Runtime;
 using Render.Camera;
+using Core.Scene.Serialization;
 
 namespace Editor.App; 
 
@@ -46,6 +47,7 @@ public class EditorApp : Game
         _renderer = new Renderer(GraphicsDevice);
         _resourceManager = new ResourceManager(GraphicsDevice);
         _context.ResourceManager = _resourceManager;
+        _context.ComponentRegister = new ComponentRegister();
 
         _renderSystem = new RenderSystem(_renderer, _resourceManager);
         _camera2d = new Camera2d(1280, 720);
@@ -60,6 +62,7 @@ public class EditorApp : Game
     protected override void Update(GameTime gameTime)
     {
         base.Update(gameTime);
+
     }
 
     // метод, который MonoGame вызывает сам, чтобы нарисовать кадр (60/с)
