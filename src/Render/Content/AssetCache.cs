@@ -8,6 +8,7 @@ namespace Render.Assets;
 
 public class AssetCache
 {
+    private readonly ILogger _logger;
     private readonly ContentManager _content;
     private readonly GraphicsDevice _graphicsDevice;
 
@@ -20,11 +21,12 @@ public class AssetCache
     //заглушка: розовый квадрат 1x1 пиксель
     private Texture2D _fallbackTexture;
 
-    public AssetCache(ContentManager content, GraphicsDevice graphicsDevice)
+    public AssetCache(ContentManager content, GraphicsDevice graphicsDevice, ILogger logger)
     {
         _content = content ?? throw new ArgumentNullException(nameof(content));
         _graphicsDevice = graphicsDevice ?? throw new ArgumentNullException(nameof(graphicsDevice));
-        
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+
         _textureCache = new Dictionary<string, Texture2D>();
         _fontCache = new Dictionary<string, SpriteFont>();
 
@@ -49,7 +51,7 @@ public class AssetCache
         }
         catch (ContentLoadException)
         {
-            Console.WriteLine($"[AssetCache] Не удалось загрузить текстуру '{path}'. Используется заглушка.");
+            _logger.WriteLine($"[AssetCache] Не удалось загрузить текстуру '{path}'. Используется заглушка.");
             _textureCache[path] = _fallbackTexture; 
             return _fallbackTexture;
         }
@@ -71,7 +73,7 @@ public class AssetCache
         }
         catch (ContentLoadException)
         {
-            Console.WriteLine($"[AssetCache] Не удалось загрузить шрифт '{path}'.");
+            _logger.WriteLine($"[AssetCache] Не удалось загрузить шрифт '{path}'.");
             return null;
         }
     }
