@@ -3,12 +3,14 @@ using Editor.Model;
 using Microsoft.Xna.Framework;  
 using Editor.Tools;
 using System.Runtime.CompilerServices;
+using System.Net.Http.Headers;
 
 namespace Editor.Panels;
 // центральная панель
 public sealed class ViewportPanel : IPanel
 {
     private readonly EntityDragDrop _dragController = new();
+    private readonly CameraController _cameraController = new();
 
     public void Draw(EditorContext context)
     {
@@ -36,6 +38,7 @@ public sealed class ViewportPanel : IPanel
             );
 
             context.ViewPort.IsMouseInside = ImGui.IsWindowHovered();
+            _cameraController.Update(context);
             
             if (context.ViewPort.IsMouseInside && context.ViewPort.Camera != null)
             {
