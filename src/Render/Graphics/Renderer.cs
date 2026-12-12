@@ -104,6 +104,27 @@ public sealed class Renderer : IDisposable
         rotation: rotation, origin: originInPixels, scale: actualScale, effects: effects, layerDepth: layerDepth);
     }
 
+    //рисует линию между двумя точками заданной толщины и цвета
+    public void DrawLine(Vector2 start, Vector2 end, Color color, float thickness, float layerDepth)
+    {
+        if (!_began) throw new InvalidOperationException("DrawLine вызван вне Begin/End.");
+        
+        float distance = Vector2.Distance(start, end);
+        float angle = (float)Math.Atan2(end.Y - start.Y, end.X - start.X);
+        
+        _batch.Draw(
+            texture: _pixelTexture,
+            position: start,
+            sourceRectangle: null,
+            color: color,
+            rotation: angle,
+            origin: Vector2.Zero, //точка опоры в левом верхнем углу пикселя
+            scale: new Vector2(distance, thickness), //растягиваем пиксель в линию
+            effects: SpriteEffects.None,
+            layerDepth: layerDepth
+        );
+    }
+
     //освобождение гпу
     public void Dispose()
     {
