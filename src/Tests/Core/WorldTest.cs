@@ -46,6 +46,20 @@ public class WorldTest
         Assert.Equal(emptyList, world.GetRenderList()); // при удалении какого-нибудь из компонентов (Position, Sprite), сущность удаляется из очереди
     }
 
+    [Fact]
+    public void GetComponentTest()
+    {
+        World world = new World();
+        Entity deniska = world.CreateEntity();
+        world.AddComponent<Transform>(deniska, new Transform());
+        world.AddComponent<Sprite>(deniska, new Sprite());
+        world.AddComponent<Velocity>(deniska, new Velocity());
+
+        List<IComponent> deniskasComponents = world.GetComponents(deniska);
+        List<IComponent> trueResult = [new Transform(), new Sprite(), new Velocity()];
+        Assert.Equal(trueResult, deniskasComponents);
+
+    }
 
 }
 

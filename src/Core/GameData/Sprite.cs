@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
+using Core.Attributes;
 using Core.ECS;
 using Core.Math;
 
@@ -13,6 +15,7 @@ public struct Sprite : IComponent
 {
 
     // ID текстуры
+    [JsonIgnore] 
     public int TextureId;
 
     // Область вырезки на текстуре. null, если рисуется текстура целиком.
@@ -21,7 +24,7 @@ public struct Sprite : IComponent
     // Слой, на котором должен быть отрисован спрайт.
     public int Layer;
 
-    public bool isSelected;
+    public bool isSelected = false;
 
     public Sprite(int textureId, int layer = 0, Rect? sourceRect = null)
     {

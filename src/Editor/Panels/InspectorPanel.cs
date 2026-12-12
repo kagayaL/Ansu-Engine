@@ -9,6 +9,7 @@ namespace Editor.Panels;
 // Св-ва выбранной сущности
 public sealed class InspectorPanel : IPanel
 {
+    private readonly ComponentDrawer _componentDrawer = new();
     public void Draw(EditorContext context)
     {
         var io = ImGui.GetIO(); // глобальный объект ImGui с информацией о состоянии
@@ -42,21 +43,7 @@ public sealed class InspectorPanel : IPanel
             if (world.HasComponent<Transform>(selected.Value)) {
                 ref var transform = ref world.GetComponent<Transform>(selected.Value);
 
-                float x = transform.Position.X;
-                float y = transform.Position.Y;
-
-                if (ImGui.DragFloat("X", ref x, 0.5f))
-                {
-                    context.Actions.SetPosition(selected.Value, x, y);
-                }
-                if (ImGui.DragFloat("Y", ref y, 0.5f))
-                {
-                    context.Actions.SetPosition(selected.Value, x, y);
-                }
-
-                ImGui.Separator();
-                ImGui.Text($"Rotation: {transform.Rotation}");
-                ImGui.Text($"Scale: {transform.Scale}");
+                _componentDrawer.DrawComponent(ref transform);
 
             }
             else
