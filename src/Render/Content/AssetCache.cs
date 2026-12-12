@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Render.Debug;
 
 namespace Render.Assets;
 
@@ -51,7 +52,7 @@ public class AssetCache
         }
         catch (ContentLoadException)
         {
-            _logger.WriteLine($"[AssetCache] Не удалось загрузить текстуру '{path}'. Используется заглушка.");
+            _logger.Warn($"[AssetCache] Не удалось загрузить текстуру '{path}'. Используется заглушка.");
             _textureCache[path] = _fallbackTexture; 
             return _fallbackTexture;
         }
@@ -73,7 +74,7 @@ public class AssetCache
         }
         catch (ContentLoadException)
         {
-            _logger.WriteLine($"[AssetCache] Не удалось загрузить шрифт '{path}'.");
+            _logger.Warn($"[AssetCache] Не удалось загрузить шрифт '{path}'.");
             return null;
         }
     }
