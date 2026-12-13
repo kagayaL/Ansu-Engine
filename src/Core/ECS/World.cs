@@ -50,7 +50,7 @@ public class World
 
     public bool IsAlive(Entity entity) => _entities.Contains(entity.Id);
 
-    public void AddComponent<T>(Entity entity, T component) where T : struct
+    public void AddComponent<T>(Entity entity, T component) where T : struct, IComponent
     {
         _store.Add(entity.Id, component);
 
@@ -69,17 +69,17 @@ public class World
         _eventBus.Publish(new Events.Events.ComponentAddedEvent(entity, typeof(T))); // Уведомление о добавлении компонента
     }
 
-    public ref T GetComponent<T>(Entity entity) where T : struct
+    public ref T GetComponent<T>(Entity entity) where T : struct, IComponent
     {
         return ref _store.Get<T>(entity.Id);
     }
 
-    public bool HasComponent<T>(Entity entity) where T : struct
+    public bool HasComponent<T>(Entity entity) where T : struct, IComponent
     {
         return _store.Has<T>(entity.Id);
     }
 
-    public void RemoveComponent<T>(Entity entity) where T : struct
+    public void RemoveComponent<T>(Entity entity) where T : struct, IComponent
     {
         // Убираем из отрисовки при удалении любого из трех компонентов
         if (typeof(T) == typeof(Sprite) || typeof(T) == typeof(Transform) ||
@@ -92,7 +92,7 @@ public class World
         _eventBus.Publish(new Events.Events.ComponentRemovedEvent(entity, typeof(T))); // Уведомление об удалении компонента
     }
 
-    public Dictionary<int, T> GetPool<T>() where T : struct
+    public Dictionary<int, T> GetPool<T>() where T : struct, IComponent
     {
         return _store.GetPool<T>();
     }
@@ -115,8 +115,8 @@ public class World
     }
 
     public IEnumerable<Entity> Query<T1, T2>()
-    where T1 : struct
-    where T2 : struct
+    where T1 : struct, IComponent
+    where T2 : struct, IComponent
     {
         // Берем пул T1 (Dictionary<int, T1>)
         var pool1 = _store.GetPool<T1>();
@@ -128,6 +128,11 @@ public class World
                 yield return new Entity(entityId);
             }
         }
+    }
+
+    public List<IComponent> GetComponents(Entity entity)
+    {
+        return _store.GetComponents(entity.Id);
     }
 
 }

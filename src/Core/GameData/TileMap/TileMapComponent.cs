@@ -5,17 +5,17 @@ namespace Core.GameData.TileMap;
 public struct TileMapComponent : IComponent
 {
     // Массив ID тайлов 
-    public long[]? Grid;
+    public long[]? Grid { get; set; }
     // Высота сетки в клетках
-    public int Rows;
+    public int Rows { get; set; }
     // Ширина сетки в клетках
-    public int Cols;
+    public int Cols { get; set; }
     // Размер клетки в пикселях
-    public int TileSize;
+    public int TileSize { get; set; }
     // Ссылка на TileSet
-    public int TilesetsId;
+    public int TilesetsId { get; set; }
     //уровень отрисовки
-    public int Layer;
+    public int Layer { get; set; }
 
     public TileMapComponent(long[]? grid, int rows, int cols, int tileSize, int tilesetsId, int layer = 0)
     {
