@@ -3,7 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Core.Attributes;
 
-namespace Core.Scene.Serialization;
+namespace Editor.Serialization;
 
 public sealed class SceneData
 {

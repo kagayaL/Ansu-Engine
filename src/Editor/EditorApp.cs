@@ -7,7 +7,7 @@ using Editor.Panels;
 using Render.Graphics;
 using Runtime;
 using Render.Camera;
-using Core.Scene.Serialization;
+using Editor.Serialization;
 
 namespace Editor.App; 
 
