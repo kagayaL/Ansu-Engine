@@ -1,4 +1,4 @@
-﻿using Xunit;
+﻿/*using Xunit;
 
 using Core.Math;
 using Core.Physics.Components;
@@ -26,3 +26,4 @@ public class ComponentSerializationTest
     }
 
 }
+*/

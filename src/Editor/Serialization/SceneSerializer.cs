@@ -1,7 +1,7 @@
 ﻿using Core.ECS;
 using System.Text.Json;
 
-namespace Core.Scene.Serialization;
+namespace Editor.Serialization;
 public sealed class SceneSerializer
 {
     private readonly ComponentRegister _register;
@@ -11,9 +11,10 @@ public sealed class SceneSerializer
         _register = new ComponentRegister();
     }
 
-    public ComponentData SerializeComponent(IComponent component)
+    /*public ComponentData SerializeComponent(IComponent component)
     {
         Type type = component.GetType();
+        
 
         if (!_register.TryGetName(type, out var name))
         {
@@ -40,7 +41,7 @@ public sealed class SceneSerializer
 
         return (IComponent?)component;
     }
-
+*/
     
 }
 

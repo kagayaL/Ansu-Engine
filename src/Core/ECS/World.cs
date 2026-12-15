@@ -79,6 +79,7 @@ public class World
         return _store.Has<T>(entity.Id);
     }
 
+
     public void RemoveComponent<T>(Entity entity) where T : struct, IComponent
     {
         // Убираем из отрисовки при удалении любого из трех компонентов

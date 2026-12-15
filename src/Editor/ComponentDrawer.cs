@@ -7,7 +7,7 @@ using System.Reflection;
 namespace Editor;
 public class ComponentDrawer
 {
-    public void DrawComponent<T>(ref T component) where T : IComponent
+    public static void DrawComponent<T>(ref T component) where T : IComponent
     {
         Type type = component.GetType();
 
@@ -33,7 +33,7 @@ public class ComponentDrawer
         component = (T)boxed;
     }
 
-    private void DrawProperty(PropertyInfo? prop, ref object? value)
+    private static void DrawProperty(PropertyInfo? prop, ref object? value)
     {
         //имя свойства
         var name = prop!.Name;
@@ -84,12 +84,12 @@ public class ComponentDrawer
     }
     
     //Тут нужно написать реализацию для каждого типа
-    private void DrawInt(string name, ref int value)
+    private static void DrawInt(string name, ref int value)
     {
         // числовое поле для ввода целых чисел
         ImGui.InputInt(name, ref value);
     }
-    private void DrawPathString(
+    private static void DrawPathString(
         string name,
         ref string path,
         string filter)
@@ -98,31 +98,31 @@ public class ComponentDrawer
             ImGui.InputText(name, ref path, 512);
         }
 
-    private void DrawString(string name, ref string text)
+    private static void DrawString(string name, ref string text)
     {
         // текстовое поле для ввода и редактирования строк
         ImGui.InputText(name, ref text, 256);
     }
 
-    private void DrawRadianFloat(string name, ref float radian)
+    private static void DrawRadianFloat(string name, ref float radian)
     {
         // здесь по идее нужно обращаться к методу который будет
         // радианы в градусы преобразовывать
     }
 
-    private void DrawFloat (string name, ref float value)
+    private static void DrawFloat (string name, ref float value)
     {
         // ползунок для дробных чисел
         ImGui.DragFloat(name, ref value, 0.1f);
     }
 
-    private void DrawBool(string name, ref bool value)
+    private static void DrawBool(string name, ref bool value)
     {
         // галочка включения/выключения параметра
         ImGui.Checkbox(name, ref value);
     }
 
-    private void DrawVector2(string name, ref Vector2 value)
+    private static void DrawVector2(string name, ref Vector2 value)
     {
         var vector = new System.Numerics.Vector2(value.X, value.Y);
 
