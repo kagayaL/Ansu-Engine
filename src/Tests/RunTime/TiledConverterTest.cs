@@ -38,7 +38,6 @@ namespace Tests.RunTime
 
             var map = TiledConverter.Convert(tmjPath);
             var json = JsonSerializer.Serialize<MapData>(map, options);
-            Console.WriteLine(json);
         }
     }
 }

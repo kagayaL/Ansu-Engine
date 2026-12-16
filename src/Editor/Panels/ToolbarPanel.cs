@@ -20,7 +20,7 @@ public sealed class ToolBarPanel : IPanel
             {
                 context.Status.Success("New scene created");
             }
-            if (ImGui.MenuItem("Open scene..."))
+            if (ImGui.MenuItem("Open file..."))
             {
                 var dialog = Dialog.FileOpen("tmj,tmx");
                 
