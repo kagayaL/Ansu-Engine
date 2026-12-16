@@ -1,15 +1,16 @@
 using ImGuiNET;
 using Editor.Model;
-using Microsoft.VisualBasic;
+using Microsoft.Xna.Framework;  
+using Editor.Tools;
+using System.Runtime.CompilerServices;
+using System.Net.Http.Headers;
 
 namespace Editor.Panels;
 // центральная панель
 public sealed class ViewportPanel : IPanel
 {
-    private const float HierarchyWidth = 220f;
-    private const float InspectorWidth = 300f;
-    private const float ToolbarHeight = 20f;
-    private const float StatusBarHeight = 24f;
+    private readonly EntityDragDrop _dragController = new();
+    private readonly CameraController _cameraController = new();
 
     public void Draw(EditorContext context)
     {
@@ -17,24 +18,37 @@ public sealed class ViewportPanel : IPanel
         float windowHeight = io.DisplaySize.Y;
         float windowWidth  = io.DisplaySize.X;
 
-         ImGui.SetNextWindowPos(
-            new System.Numerics.Vector2(Constants.HierarchyWidth, Constants.ToolbarHeight),
-            ImGuiCond.Always);
-        ImGui.SetNextWindowSize(
-            new System.Numerics.Vector2(windowWidth - Constants.HierarchyWidth - Constants.InspectorWidth,
-                windowHeight - Constants.ToolbarHeight - Constants.StatusBarHeight),
-            ImGuiCond.Always);
+        var pos = new System.Numerics.Vector2(
+        Constants.HierarchyWidth, 
+        Constants.ToolbarHeight);
+    
+        var size = new System.Numerics.Vector2(
+            windowWidth - Constants.HierarchyWidth - Constants.InspectorWidth,
+            windowHeight - Constants.ToolbarHeight - Constants.StatusBarHeight);
 
-        ImGuiWindowFlags flags =
-            ImGuiWindowFlags.NoResize |      // нельзя тянуть за углы и менять размер
-            ImGuiWindowFlags.NoMove |        // нельзя перетащить мышью за заголовок
-            ImGuiWindowFlags.NoSavedSettings; // не сохранять положение и размер в imgui.ini
+        ImGui.SetNextWindowPos(pos, ImGuiCond.Always);
+        ImGui.SetNextWindowSize(size, ImGuiCond.Always);
+        
+        var flags = Constants.PanelsFlags | ImGuiWindowFlags.NoBackground;
 
             ImGui.Begin("Viewport", flags);
-            
-            // заглушка
-            ImGui.TextUnformatted("Viewport");
+            context.ViewPort.ScreenBounds = new Rectangle(
+                (int)pos.X, (int)pos.Y,
+                (int)size.X, (int)size.Y
+            );
 
+            context.ViewPort.IsMouseInside = ImGui.IsWindowHovered();
+            _cameraController.Update(context);
+            
+            if (context.ViewPort.IsMouseInside && context.ViewPort.Camera != null)
+            {
+                var mousePos = ImGui.GetMousePos();
+
+                var localMousePos = new Vector2(mousePos.X, mousePos.Y);
+
+                context.ViewPort.MouseWorldPosition = context.ViewPort.Camera.ScreenToWorld(localMousePos);
+            }
+            _dragController.Update(context);
             ImGui.End();
     }
 }
