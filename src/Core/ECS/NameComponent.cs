@@ -1,7 +1,9 @@
-﻿using Core.ECS;
+﻿using Core.Attributes;
+using Core.ECS;
 
 namespace Core.GameData;
 
+[Hidden]
 public struct NameComponent : IComponent
 {
     public string Name { get; set; }

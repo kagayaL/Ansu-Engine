@@ -49,7 +49,9 @@ public sealed class InspectorPanel : IPanel
             //рисуем компоненты сущности
             foreach (var component in belongComponents)
             {
+                ImGui.Button("X", new Vector2());
                 component.Draw(world, entity);
+                DrawDeleteComponentButton(context, entity, component);
                 ImGui.Separator() ;
             }
 
@@ -84,7 +86,7 @@ public sealed class InspectorPanel : IPanel
 
             // Получаем читаемое имя компонента из регистра (или используем entry.Type.Name)
             string label = context.ComponentRegister.TryGetName(entry, out var regName)
-                ? regName
+                ? regName!
                 : entry.Type.Name;
 
             if (ImGui.MenuItem(label))
@@ -102,6 +104,14 @@ public sealed class InspectorPanel : IPanel
         ImGui.EndPopup();
     }
 
+    private void DrawDeleteComponentButton(EditorContext context, Entity entity, Entry component)
+    {
+        if (ImGui.Button("Delete"))
+        {
+            var world = context.Document.Scene.World;
+            component.RemoveComponent(world, entity);
+        }
+    }
     
     // Возвращает компоненты, которых еще нет на сущности и у которых нет Hidden аттрибута
     private IEnumerable<Entry> GetAvailable(EditorContext context, Entity entity)

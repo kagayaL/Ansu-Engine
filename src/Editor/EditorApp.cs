@@ -1,13 +1,16 @@
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ImGuiNET;
-using MonoGame.ImGuiNet;
+using Core.Input;
+using Core.Physics.Systems;
 using Editor.Model;
 using Editor.Panels;
-using Render.Graphics;
-using Runtime;
-using Render.Camera;
 using Editor.Serialization;
+using ImGuiNET;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using MonoGame.ImGuiNet;
+using Render.Camera;
+using Render.Graphics;
+using Render.Input;
+using Runtime;
 
 namespace Editor.App; 
 
@@ -24,6 +27,7 @@ public class EditorApp : Game
     private ResourceManager _resourceManager = null!;
     private RenderSystem _renderSystem = null!;
     private Camera2d _camera2d = null!;
+    private InputManager _inputManager = null!;
     private Render.Camera.Viewport _renderViewport = null!;
 
     public EditorApp(EditorContext context, EditorPanels panels)
@@ -47,6 +51,7 @@ public class EditorApp : Game
         _resourceManager = new ResourceManager(GraphicsDevice);
         _context.ResourceManager = _resourceManager;
         _context.ComponentRegister = new ComponentRegister();
+        _inputManager = new InputManager();
 
         _renderSystem = new RenderSystem(_renderer, _resourceManager);
         _camera2d = new Camera2d(1280, 720);
@@ -54,6 +59,11 @@ public class EditorApp : Game
         _context.ViewPort.Camera = _camera2d;
 
         _context.LoadLevelAction = LoadLevel;
+
+        _context.Document.Scene.World.AddSystem(new MovementSystem());
+        _context.Document.Scene.World.AddSystem(new InputSystem(new GameInputProvider(_inputManager)));
+        _context.Document.Scene.World.AddSystem(new PlayerMovementSystem());
+
 
         base.Initialize();
     }
@@ -65,6 +75,7 @@ public class EditorApp : Game
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             _context.Document.Scene.Update(deltaTime);
+            _inputManager.Update();
         }
 
         base.Update(gameTime);

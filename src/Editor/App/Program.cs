@@ -3,10 +3,12 @@ using Editor.Model;
 using Editor.Panels;
 using Editor.Selection;
 using Core.Physics.Systems;
+using Core.Input;
+using Runtime;
 
 var scene = new EmptyScene();
 
-scene.World.AddSystem(new MovementSystem());
+
 
 var document = new EditorDocument(scene);
 

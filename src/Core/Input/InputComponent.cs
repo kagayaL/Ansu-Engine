@@ -14,4 +14,5 @@ public struct InputComponent : IComponent
 
         Speed = speed;
     }
+
 }
