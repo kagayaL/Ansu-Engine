@@ -63,6 +63,8 @@ public class Culling
     public static Rect? CalculateAABB(ResourceManager resourceManager, Sprite sprite, Transform transform)
     {
         var texture = resourceManager.GetTexture(sprite.TextureId);
+        if (texture is null) return null;
+
         Core.Math.Vector2 size = sprite.SourceRect is null ?
                 new Core.Math.Vector2(texture.Width, texture.Height) :
                 new Core.Math.Vector2(sprite.SourceRect.Value.Width, sprite.SourceRect.Value.Height);
