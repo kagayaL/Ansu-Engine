@@ -134,11 +134,22 @@ public sealed class ToolBarPanel : IPanel
 
             ImGui.EndMenu();
         }
+
+        // кнопки Play/Stop нужно еще посмотреть как из сделать в виде треугольника и квадрата
+            if (ImGui.Button("Play"))
+            {
+                context.IsPlaying = true; // запуск сцены
+                context.Status.Success("Scene started");
+            }
+
+            ImGui.SameLine();
+
+            if (ImGui.Button("Stop"))
+            {
+                context.IsPlaying = false; // остановить сцену
+                context.Status.Success("Scene stopped");
+            }
+            
         ImGui.EndMainMenuBar();
     }
-
-    
-
-
-
 }

@@ -18,7 +18,7 @@
 
 ### Стек
 
-* .NET 8 / C#
+* .NET 9 / C#
 * MonoGame
 * System.Text.Json
 
