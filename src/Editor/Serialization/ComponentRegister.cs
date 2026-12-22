@@ -31,9 +31,9 @@ public sealed class ComponentRegister
         this.Register<InputComponent>("InputComponent");
     }
 
-    public bool TryGetType(string name, out Entry entry) => _nameToEntry.TryGetValue(name, out entry);
+    public bool TryGetType(string name, out Entry? entry) => _nameToEntry.TryGetValue(name, out entry);
     
-    public bool TryGetName(Entry entry,  out string name) => _entryToName.TryGetValue(entry, out name);
+    public bool TryGetName(Entry entry,  out string? name) => _entryToName.TryGetValue(entry, out name);
 
     public IEnumerable<Entry> GetEntries() => _nameToEntry.Values;
     public void Register<T>(string name) where T : struct, IComponent
