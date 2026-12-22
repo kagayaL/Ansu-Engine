@@ -1,14 +1,18 @@
 ﻿using Xunit;
 
 using Core.ECS;
+using Core.Events;
 using Core.Physics.Systems;
 using Core.Physics.Components;
 using Core.GameData;
+using Core.Math;
+using Core.Physics;
 
 namespace Tests.RunTime;
 
 public class WorldTest
 {
+    int forTestCollision = 0;
     [Fact]
     public void MoveEntity()
     {
@@ -61,5 +65,24 @@ public class WorldTest
 
     }
 
+    [Fact]
+    public void EntityCollisionResolution()
+    {
+        World world = new World();
+        world.AddSystem(new MovementSystem());
+        EventBus eventBus = new EventBus();
+        world.AddSystem(new CollisionSystem(eventBus));
+        eventBus.Subscribe<CollisionEvent>(HandleTestingCollison);
+
+        Entity entity1 = world.CreateEntity();
+        world.AddComponent(entity1, new Transform(0, 0));
+        world.AddComponent(entity1, new Velocity(2, 2));
+        world.AddComponent(entity1, new Collider(new Rect(0, 0, 10, 10)));
+    }
+    
+    public void HandleTestingCollison(CollisionEvent ev) // инкрементирует поле forTestCollision когда случается колизия
+    {
+        forTestCollision++;
+    }
 }
 
