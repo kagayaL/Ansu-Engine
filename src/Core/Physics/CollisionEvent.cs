@@ -13,4 +13,8 @@ public enum Side
 }
 
 // Событие столкновения сущностей
-public readonly record struct CollisionEvent(Entity Entity, Side Side, Entity? Other) : IEvent;
+public readonly record struct CollisionEvent(Entity Entity, Side Side, Entity? Other) : IEvent
+{
+    // У одного или обоих коллайдеров включён режим триггера.
+    public bool IsTrigger { get; init; }
+}

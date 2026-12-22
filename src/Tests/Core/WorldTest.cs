@@ -1,18 +1,14 @@
 ﻿using Xunit;
 
 using Core.ECS;
-using Core.Events;
 using Core.Physics.Systems;
 using Core.Physics.Components;
 using Core.GameData;
-using Core.Math;
-using Core.Physics;
 
 namespace Tests.RunTime;
 
 public class WorldTest
 {
-    int forTestCollision = 0;
     [Fact]
     public void MoveEntity()
     {
@@ -64,25 +60,25 @@ public class WorldTest
         Assert.Equal(trueResult, deniskasComponents);
 
     }
-
     [Fact]
-    public void EntityCollisionResolution()
+    public void GravityEntity()
     {
         World world = new World();
+        world.AddSystem(new GravitySystem());
         world.AddSystem(new MovementSystem());
-        EventBus eventBus = new EventBus();
-        world.AddSystem(new CollisionSystem(eventBus));
-        eventBus.Subscribe<CollisionEvent>(HandleTestingCollison);
 
-        Entity entity1 = world.CreateEntity();
-        world.AddComponent(entity1, new Transform(0, 0));
-        world.AddComponent(entity1, new Velocity(2, 2));
-        world.AddComponent(entity1, new Collider(new Rect(0, 0, 10, 10)));
-    }
-    
-    public void HandleTestingCollison(CollisionEvent ev) // инкрементирует поле forTestCollision когда случается колизия
-    {
-        forTestCollision++;
+        Entity entity = world.CreateEntity();
+        world.AddComponent(entity, new Transform(0, 0));
+        world.AddComponent(entity, new Velocity(0, 0));
+        world.AddComponent(entity, new Gravity(9.8f));
+
+        world.Update(1);
+
+        var velocity = world.GetComponent<Velocity>(entity);
+        var transform = world.GetComponent<Transform>(entity);
+
+        Assert.Equal(9.8f, velocity.Direction.Y);
+        Assert.Equal(9.8f, transform.Position.Y);
     }
 }
 

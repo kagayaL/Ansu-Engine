@@ -12,6 +12,8 @@ public struct Transform : IComponent
     public Vector2 Scale { get; set; }
     public Vector2 Origin { get; set; }
 
+    public bool FlipH, FlipV;
+
     public Transform()
     {
         Position = Vector2.Zero;
