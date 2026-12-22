@@ -77,7 +77,16 @@ public class LevelLoader
             Entity entity = world.CreateEntity();
             Sprite sprite = new Sprite(resources.LoadTexture(spriteTexture), depth,
                 MonogameToCore.ConvertRectangle(rect));
+            NameComponent nameComponent;
 
+            if (obj.Name is not null && obj.Name.Trim() != "")
+            {
+                nameComponent = new NameComponent(obj.Name);
+            }
+            else
+            {
+                nameComponent = new NameComponent("Entity " + entity.Id);
+            }
 
             Core.Math.Vector2 scale = new Core.Math.Vector2(obj.ScaleX, obj.ScaleY);
             Core.Math.Vector2 origin = new Core.Math.Vector2(0, 1);
@@ -86,6 +95,7 @@ public class LevelLoader
             Transform transform = new Transform(obj.X, obj.Y, rotate, origin, scale);
 
             world.AddComponent(entity, sprite);
+            world.AddComponent(entity, nameComponent);
             world.AddComponent(entity, new RootEntity());
             world.AddComponent(entity, transform);
 
