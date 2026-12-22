@@ -16,16 +16,15 @@ namespace Editor.App;
 public class EditorApp : Game
 {
     private GraphicsDeviceManager _graphics; // создает экран, следит за размером окна+переключение в полноэкр. режим
-    private ImGuiRenderer? _imgui;
-
+    private ImGuiRenderer _imgui = null!;
+    
     private readonly EditorContext _context;
     private readonly EditorPanels _panels;
-
-    private Renderer _renderer;
-    private ResourceManager _resourceManager;
-    private RenderSystem _renderSystem;
-    private Camera2d _camera2d;
-    private Render.Camera.Viewport _renderViewport;
+    private Renderer _renderer = null!;
+    private ResourceManager _resourceManager = null!;
+    private RenderSystem _renderSystem = null!;
+    private Camera2d _camera2d = null!;
+    private Render.Camera.Viewport _renderViewport = null!;
 
     public EditorApp(EditorContext context, EditorPanels panels)
     {
@@ -61,8 +60,14 @@ public class EditorApp : Game
 
     protected override void Update(GameTime gameTime)
     {
-        base.Update(gameTime);
+        if (_context.IsPlaying)
+        {
+            float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
+            _context.Document.Scene.Update(deltaTime);
+        }
+
+        base.Update(gameTime);
     }
 
     // метод, который MonoGame вызывает сам, чтобы нарисовать кадр (60/с)
