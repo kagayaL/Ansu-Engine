@@ -12,9 +12,10 @@ public sealed class EditorContext
     public EditorServices Services { get; } // файлы, лог и диалоги
     public EditorStatus Status { get; } // короткое сообщение внизу
     public ViewportState ViewPort { get; } // размер вьюпорта и камера
-    public ResourceManager ResourceManager { get; set; }
-    public ComponentRegister ComponentRegister { get; set; }
+    public ResourceManager ResourceManager { get; set; } = null!;
+    public ComponentRegister ComponentRegister { get; set; } = null!;
     public Action<string>? LoadLevelAction { get; set; }
+    public bool IsPlaying { get; set; } = false; // свойство, которое хранит состояние редактора
 
     public EditorContext(
         EditorDocument document,
