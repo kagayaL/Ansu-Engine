@@ -29,6 +29,8 @@ public sealed class ComponentRegister
         this.Register<Velocity>("Velocity");
         this.Register<Sprite>("Sprite");
         this.Register<InputComponent>("InputComponent");
+        this.Register<Collider>("Collider");
+        this.Register<Gravity>("Gravity");
     }
 
     public bool TryGetType(string name, out Entry entry) => _nameToEntry.TryGetValue(name, out entry);

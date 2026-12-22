@@ -17,82 +17,110 @@ public class CollisionSystem : ISystem
 
     public void Update(World world, float deltaTime)
     {
-        var entities = new List<Entity>();
-        foreach (var entity in world.Query<Transform, Collider>())
-        {
-            entities.Add(entity);
-        }
+        var entities = world.Query<Transform, Collider>().ToList();
+        var collisions = new List<CollisionEvent>();
 
         for (int i = 0; i < entities.Count; i++)
         {
             Entity e1 = entities[i];
             ref var transform1 = ref world.GetComponent<Transform>(e1);
-            ref var collider1 = ref world.GetComponent<Collider>(e1);
-            Rect bounds1 = collider1.GetWorldBounds(transform1.Position);
+            var collider1 = world.GetComponent<Collider>(e1);
 
             for (int j = i + 1; j < entities.Count; j++)
             {
                 Entity e2 = entities[j];
-                ref var transform2 = ref world.GetComponent<Transform>(e2);
-                ref var collider2 = ref world.GetComponent<Collider>(e2);
-                Rect bounds2 = collider2.GetWorldBounds(transform2.Position);
+                var collider2 = world.GetComponent<Collider>(e2);
+                Rect bounds1 = collider1.GetWorldBounds(transform1.Position);
+                Rect bounds2 = collider2.GetWorldBounds(world.GetComponent<Transform>(e2).Position);
 
                 if (bounds1.Intersects(bounds2))
                 {
-                    ResolveCollision(e1, bounds1, collider1, e2, bounds2, collider2);
+                    ResolveCollision(world, collisions, e1, bounds1, collider1, e2, bounds2, collider2);
                 }
             }
         }
+
+        // Подписчики могут удалять сущности или компоненты при обработке событий.
+        foreach (var collision in collisions)
+        {
+            _eventBus.Publish(collision);
+        }
     }
 
-    private void ResolveCollision(
+    private static void ResolveCollision(World world, List<CollisionEvent> collisions,
         Entity e1, Rect bounds1, Collider collider1,
         Entity e2, Rect bounds2, Collider collider2)
     {
-        Rect overlap = bounds1.Overlap(bounds2);
+        // Расстояние между противоположными границами учитывает и полное вложение.
+        float left = bounds1.Right - bounds2.Left;
+        float right = bounds2.Right - bounds1.Left;
+        float up = bounds1.Bottom - bounds2.Top;
+        float down = bounds2.Bottom - bounds1.Top;
+        bool moveLeft = left < right;
+        bool moveUp = up < down;
+        float horizontalDistance = moveLeft ? left : right;
+        float verticalDistance = moveUp ? up : down;
 
+        Vector2 separation;
         Side side1;
         Side side2;
-
-        if (overlap.Width < overlap.Height)
+        if (horizontalDistance < verticalDistance)
         {
-            if (bounds1.X < bounds2.X)
-            {
-                side1 = Side.Right;
-                side2 = Side.Left;
-            }
-            else
-            {
-                side1 = Side.Left;
-                side2 = Side.Right;
-            }
+            separation = new Vector2(moveLeft ? -horizontalDistance : horizontalDistance, 0f);
+            side1 = moveLeft ? Side.Right : Side.Left;
+            side2 = moveLeft ? Side.Left : Side.Right;
         }
         else
         {
-            if (bounds1.Y < bounds2.Y)
-            {
-                side1 = Side.Bottom;
-                side2 = Side.Top;
-            }
-            else
-            {
-                side1 = Side.Top;
-                side2 = Side.Bottom;
-            }
+            separation = new Vector2(0f, moveUp ? -verticalDistance : verticalDistance);
+            side1 = moveUp ? Side.Bottom : Side.Top;
+            side2 = moveUp ? Side.Top : Side.Bottom;
         }
 
-        // Односторонняя платформа пропускает объект, если столкновение происходит не сверху
-        if (collider2.IsOneWay && side1 != Side.Bottom)
+        bool isTrigger = collider1.IsTrigger || collider2.IsTrigger;
+        if (!isTrigger)
         {
-            return;
+            // Односторонняя платформа блокирует тело при контакте сверху.
+            if ((collider2.IsOneWay && side1 != Side.Bottom) ||
+                (collider1.IsOneWay && side2 != Side.Bottom))
+            {
+                return;
+            }
+
+            SeparateBodies(world, e1, e2, separation);
         }
 
-        if (collider1.IsOneWay && side2 != Side.Bottom)
+        collisions.Add(new CollisionEvent(e1, side1, e2) { IsTrigger = isTrigger });
+        collisions.Add(new CollisionEvent(e2, side2, e1) { IsTrigger = isTrigger });
+    }
+
+    private static void SeparateBodies(World world, Entity first, Entity second, Vector2 separation)
+    {
+        // MovementSystem перемещает только сущности с Velocity.
+        bool firstMoves = world.HasComponent<Velocity>(first);
+        bool secondMoves = world.HasComponent<Velocity>(second);
+        float share = firstMoves && secondMoves ? 0.5f : 1f;
+
+        if (firstMoves)
         {
-            return;
+            MoveOutOfContact(world, first, separation * share);
         }
 
-        _eventBus.Publish(new CollisionEvent(e1, side1, e2));
-        _eventBus.Publish(new CollisionEvent(e2, side2, e1));
+        if (secondMoves)
+        {
+            MoveOutOfContact(world, second, separation * -share);
+        }
+    }
+
+    private static void MoveOutOfContact(World world, Entity entity, Vector2 separation)
+    {
+        ref var transform = ref world.GetComponent<Transform>(entity);
+        transform.Position += separation;
+
+        ref var velocity = ref world.GetComponent<Velocity>(entity);
+        Vector2 direction = velocity.Direction;
+        velocity.Direction = new Vector2(
+            direction.X * separation.X < 0f ? 0f : direction.X,
+            direction.Y * separation.Y < 0f ? 0f : direction.Y);
     }
 }
